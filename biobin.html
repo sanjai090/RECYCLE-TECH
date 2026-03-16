@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BioBin | Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f7f4; margin: 0; padding: 20px; text-align: center; background-image: url(biobin.webp);  background-size: cover; }
+        .nav { background: #2d6a4f; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .stats { display: flex; justify-content: space-around; margin-top: 50px; }
+        .stat-box { background: white; padding: 30px; border-radius: 12px; width: 25%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #1b4332; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <h2>BIOBIN DASHBOARD</h2>
+    </div>
+    <h1>Welcome back, BioBin User!</h1>
+    <p>Your organic waste is being turned into gold (compost).</p>
+
+    <div class="stats">
+        <div class="stat-box"><h3>12kg</h3><p>Waste Collected</p></div>
+        <div class="stat-box"><h3>5kg</h3><p>Compost Generated</p></div>
+        <div class="stat-box"><h3>50</h3><p>Eco Points</p></div>
+    </div>
+    <h2>BioBin Scanner</h2>
+
+<button onclick="scanQR()">Scan Bin QR</button>
+
+<p id="qrResult"></p>
+
+<br><br>
+
+<h2>Deposit Waste</h2>
+
+<label>Take Waste Photo</label>
+
+<input type="file" accept="image/*" capture="environment">
+
+<br><br>
+
+<button onclick="depositWaste()">Submit Waste</button>
+<script>
+
+function scanQR(){
+document.getElementById("qrResult").innerText =
+"BioBin #B102 Detected";
+}
+
+function depositWaste(){
+alert("Waste Deposited Successfully!\n\nPoints Earned: +10");
+}
+
+</script>    <br><br>
+<h2>Waste Deposit History</h2>
+
+<table border="1" style="margin:auto">
+
+<tr>
+<th>Date</th>
+<th>Waste Type</th>
+<th>Points</th>
+</tr>
+
+<tr>
+<td>11 Mar</td>
+<td>Organic Waste</td>
+<td>+10</td>
+</tr>
+
+<tr>
+<td>7 Mar</td>
+<td>Plastic</td>
+<td>+6</td>
+</tr>
+
+</table>
+    <button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

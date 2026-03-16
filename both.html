@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recycle Tech | Full Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; margin: 0; padding: 20px; text-align: center; background-image: url(both.webp); background-size: cover; }
+        .nav { background: #1b4332; color: white; padding: 15px; border-radius: 8px; }
+        .container { display: flex; gap: 20px; margin-top: 30px; }
+        .card { flex: 1; padding: 20px; border-radius: 12px; background: white; border-top: 5px solid #2d6a4f; }
+        .oil-card { border-top: 5px solid #b08d00; }
+    </style>
+    
+</head>
+<body>
+    <div class="nav"><h2>TOTAL ECO-SYSTEM DASHBOARD</h2></div>
+    <h1>Full Service Management</h1>
+    
+    <div class="container">
+        <div class="card">
+            <h3>BioBin Status</h3>
+            <p>Bin Level: 60%</p>
+           <button onclick="location.href='biobin.html'">Open BioBin Dashboard</button>
+        </div>
+        <div class="card oil-card">
+            <h3>EcoOil Status</h3>
+            <p>Container: 12L / 20L</p>
+            <button onclick="location.href='ecooil.html'">Open EcoOil Dashboard</button>
+        </div>
+    </div>
+    <script>
+        function pickup(){
+        alert("Pickup Scheduled Successfully!");
+        }
+    </script>
+    
+    <br><br>
+    <button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+window.location.href="index.html";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Recycle Tech | Home</title>
+</head>
+<body>
+
+    <div class="main-card">
+        <h1 style="color: #2d6a4f; margin-bottom: 30px;">RECYCLE TECH</h1>
+        
+        <p style="font-size:14px;">AI-powered waste and oil recycling platform rewarding sustainable behavior.</p>
+
+        <a href="register.html" class="btn btn-reg">REGISTER AS NEW USER</a>
+        
+        <button class="btn btn-log" onclick="openLogin('BioBin')">LOGIN AS BIOBIN</button>
+        <button class="btn btn-log" onclick="openLogin('EcoOil')">LOGIN AS ECOOIL</button>
+        <button class="btn btn-log" onclick="openLogin('Both')">LOGIN AS BOTH</button>
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-popup">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2 id="modalTitle">BioBin Login</h2>
+           <form id="loginForm" action="biobin.html">
+                <label style="font-size: 12px; font-weight: bold; color: #666;">MOBILE NUMBER</label>
+                <input type="tel" placeholder="Enter your mobile number" required>
+                
+                <label style="font-size: 12px; font-weight: bold; color: #666;">PASSWORD</label>
+                <input type="password" placeholder="Enter password" required>
+                
+                <button type="submit" class="btn-submit" href="biobin.html">LOGIN</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('loginModal');
+        const title = document.getElementById('modalTitle');
+
+       function openLogin(type) {
+    const form = document.getElementById('loginForm');
+    title.innerText = type + " Login";
+    
+    // Switch the destination page based on the type
+    if (type === 'BioBin') {
+        form.action = "biobin.html";
+    } else if (type === 'EcoOil') {
+        form.action = "ecooil.html";
+    } else {
+        form.action = "both.html"; // For 'Both'
+    }
+    
+    modal.style.display = "flex";
+}
+
+        function closeLogin() {
+            modal.style.display = "none";
+        }
+
+        // Close popup if user clicks outside the card
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeLogin();
+            }
+        }
+    </script>
+
+</body>
+</html>

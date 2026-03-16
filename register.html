@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycle Tech | Registration</title>
+    <style>
+        /* Basic arrangement to make it look professional */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=1600') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px; /* Keeps the form neat and narrow */
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d6a4f;
+            margin-top: 0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1b4332;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        #restaurant-fields {
+            display: none;
+            background: #f0f7f4;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Recycle Tech</h1>
+    
+    <div class="radio-group">
+        <label><input type="radio" name="userType" value="individual" checked onclick="toggleFields()"> Individual</label>
+        <label><input type="radio" name="userType" value="restaurant" onclick="toggleFields()"> Restaurant</label>
+    </div>
+    <div class="section-title">Service Type</div>
+<div class="radio-group" style="background: #f0f7f4; padding: 10px; border-radius: 8px;">
+    <label><input type="radio" name="serviceType" value="BioBin" checked> BioBin User</label>
+    <label><input type="radio" name="serviceType" value="EcoOil"> EcoOil User</label>
+    <label><input type="radio" name="serviceType" value="Both"> Both</label>
+</div>
+
+    <form action="index.html">
+        <div class="section-title">Common Details</div>
+        
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="tel" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" required>
+        </div>
+
+        <div id="restaurant-fields">
+            <div class="section-title">Restaurant Details</div>
+            
+            <div class="input-group">
+                <label>Restaurant Name</label>
+                <input type="text">
+            </div>
+
+            <div class="input-group">
+                <label>Owner / Manager Name</label>
+                <input type="text">
+            </div>
+
+            <div class="input-group">
+                <label>Restaurant Type</label>
+                <select>
+                    <option>Hotel</option>
+                    <option>Restaurant</option>
+                    <option>Cafe</option>
+                    <option>Street Food Shop</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Number of Branches</label>
+                <input type="number">
+            </div>
+        </div>
+
+        <div class="section-title">Location & Address</div>
+
+        <div class="input-group">
+            <label>Full Address</label>
+            <textarea rows="2"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <div class="input-group" style="flex: 1;">
+                <label>City</label>
+                <input type="text">
+            </div>
+            <div class="input-group" style="flex: 1;">
+                <label>Pincode</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <button type="button" onclick="getLocation()" style="width: 100%; padding: 8px;">📍 Share Live Location</button>
+            <p id="location-status" style="font-size: 11px; text-align: center; color: #2d6a4f; margin-top: 5px;"></p>
+        </div>
+
+        <div class="input-group">
+            <label style="font-weight: normal;">
+                <input type="checkbox" required> Agree to Terms & Conditions
+            </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Register Now</button>
+    </form>
+
+    <div class="footer-link">
+        Already have an account? <a href="index.html">Go back to Home Page</a>
+    </div>
+</div>
+
+<script>
+    function toggleFields() {
+        const isRestaurant = document.querySelector('input[name="userType"]:checked').value === 'restaurant';
+        document.getElementById('restaurant-fields').style.display = isRestaurant ? 'block' : 'none';
+    }
+
+    function getLocation() {
+        const status = document.getElementById('location-status');
+        if (navigator.geolocation) {
+            status.innerText = "Locating...";
+            navigator.geolocation.getCurrentPosition((pos) => {
+                status.innerText = "Success! Location shared.";
+            }, () => {
+                status.innerText = "Error: Location denied.";
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

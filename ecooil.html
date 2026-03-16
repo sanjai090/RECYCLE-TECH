@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoOil | Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background: #fffcf0; margin: 0; padding: 20px; text-align: center;background-image: url('ecooil.jpeg'); background-size: cover; }
+        .nav { background: #b08d00; color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .stat-box { background: white; padding: 30px; border-radius: 12px; width: 25%; display: inline-block; margin: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #5c4a00; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <h2>ECOOIL DASHBOARD</h2>
+    </div>
+    <h1>Hello, EcoOil Partner!</h1>
+    <p>Every drop of oil you recycle fuels a cleaner future.</p>
+
+    <div class="stat-box"><h3>25 Liters</h3><p>Oil Recycled</p></div>
+    <div class="stat-box"><h3>100</h3><p>Carbon Credits</p></div>
+    <h2>Request Oil Pickup</h2>
+
+<label>Take Oil Photo</label>
+
+<input type="file" accept="image/*" capture="environment">
+
+<br><br>
+
+<button onclick="checkQuality()">Check Oil Quality</button>
+
+<p id="oilQuality"></p>
+
+<br>
+
+<label>Oil Quantity (Liters)</label>
+
+<input type="number" id="oilQty" oninput="calculateValue()">
+
+<p>Estimated Value: <span id="value">₹0</span></p>
+
+<label>Pickup Date</label>
+
+<input type="date">
+
+<br><br>
+
+<button onclick="submitPickup()">Submit Request</button>
+<h2>Pickup History</h2>
+
+<table border="1" style="margin:auto">
+
+<tr>
+<th>Date</th>
+<th>Quantity</th>
+<th>Amount</th>
+</tr>
+
+<tr>
+<td>10 Mar</td>
+<td>12L</td>
+<td>₹420</td>
+</tr>
+
+<tr>
+<td>4 Mar</td>
+<td>8L</td>
+<td>₹280</td>
+</tr>
+
+</table>
+    <br><br>
+    <button onclick="logout()">Logout</button>
+<script>
+
+function checkQuality(){
+document.getElementById("oilQuality").innerText =
+"AI Result: Grade A Oil (Good Quality)";
+}
+
+function calculateValue(){
+
+let qty=document.getElementById("oilQty").value;
+
+let price=qty*35;
+
+document.getElementById("value").innerText="₹"+price;
+
+}
+
+function submitPickup(){
+
+alert("Pickup Scheduled Successfully!");
+
+}
+
+</script>
+<script>
+function logout(){
+window.location.href="index.html";
+}
+</script>
+</body>
+</html>
